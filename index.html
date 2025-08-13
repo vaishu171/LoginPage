@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centered Lottie Animation</title>
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+        }
+
+        .lottie-reflect {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Make it a little bigger */
+        #lottie,
+        #lottie-reflection {
+            width: 420px;
+            height: 420px;
+        }
+
+        /* Mirror reflection styling */
+        #lottie-reflection {
+            transform: scaleY(-1);
+            opacity: 0.55;
+            pointer-events: none;
+            /* soft fade out */
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0));
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0));
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lottie-reflect">
+        <dotlottie-wc
+            id="lottie"
+            src="https://lottie.host/a44024e0-fb97-414d-b4e2-901202100bfd/NaufJoRpYy.lottie"
+            speed="1"
+            autoplay
+            loop>
+        </dotlottie-wc>
+
+        <dotlottie-wc
+            id="lottie-reflection"
+            src="https://lottie.host/a44024e0-fb97-414d-b4e2-901202100bfd/NaufJoRpYy.lottie"
+            speed="1"
+            autoplay
+            loop
+            aria-hidden="true">
+        </dotlottie-wc>
+        
+        <!-- Button to open new page -->
+        <button id="openPageBtn" onclick="openNewPage()" style="
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 18px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            🚀 Explore More
+        </button>
+    </div>
+
+    <script>
+        function openNewPage() {
+            // Open the new page in a new tab
+            window.open('newpage.html', '_blank');
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+<!-- plexity ai -->
